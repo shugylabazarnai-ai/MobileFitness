@@ -51,6 +51,21 @@ def calculate_average_steps():
 
     average = sum(user.steps for user in users) / len(users)
     print(f"Average steps: {average:.2f}")
+    
+def check_activity_level():
+    if not users:
+        print("No users available!")
+        return
+
+    for user in users:
+        if user.steps >= 10000:
+            level = "High"
+        elif user.steps >= 5000:
+            level = "Medium"
+        else:
+            level = "Low"
+
+        print(f"{user.name}: {level} activity")
 
 
 def menu():
@@ -60,6 +75,7 @@ def menu():
         print("2. Show users")
         print("3. Search user")
         print("4. Average steps")
+        print("5. Check activity level")
         print("0. Exit")
 
         choice = input("Choose option: ")
@@ -72,6 +88,8 @@ def menu():
             search_user()
         elif choice == "4":
             calculate_average_steps()
+        elif choice == "5":
+            check_activity_level()
         elif choice == "0":
             print("Program finished.")
             break
