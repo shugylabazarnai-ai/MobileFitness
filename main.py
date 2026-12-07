@@ -43,6 +43,9 @@ def search_user():
             return
 
     print("User not found!")
+    
+def count_users():
+    print(f"Total users: {len(users)}")
 
 
 def calculate_average_steps():
@@ -77,6 +80,7 @@ def menu():
         print("3. Search user")
         print("4. Average steps")
         print("5. Check activity level")
+        print("6. Count users")
         print("0. Exit")
 
         choice = input("Choose option: ")
@@ -91,6 +95,8 @@ def menu():
             calculate_average_steps()
         elif choice == "5":
             check_activity_level()
+        elif choice == "6":
+            count_users()
         elif choice == "0":
             print("Program finished.")
             break
