@@ -38,6 +38,7 @@ def search_user():
 
     for user in users:
         if user.user_id == user_id:
+            print("User found!")
             print(user.display())
             return
 
